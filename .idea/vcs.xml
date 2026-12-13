@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="VcsDirectoryMappings">
+    <mapping directory="$PROJECT_DIR$/../TP1" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../TP2-MS" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../TP3" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../TP4-MS" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../TP5" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../TP5/calculatrice-config-repo" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../TP5/calculatrice-spring-cloud" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../TP6" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../TP6-backup" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../TP6-backup/calculatrice-config-repo" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../TP6-backup/calculatrice-spring-cloud" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../TP6-securite" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../TP6-securite/calculatrice-config-repo" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../TP6-securite/calculatrice-spring-cloud" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/calculatrice-config-repo" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../calculatrice-config-repo" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../calculatrice-spring-cloud" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../calculatrice-spring-cloud-backup" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../sommeAetB" vcs="Git" />
+  </component>
+</project>
