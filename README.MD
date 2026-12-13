@@ -408,9 +408,6 @@ Ajout d'une troisième entrée `assistant-service` (`/assistant-service/v3/api-d
 
 ![Swagger passerelle](captures/27_F1_swagger_passerelle_definition_assistant.png)
 
-**Écart par rapport au sujet.** Le sujet attend dans la zone *Servers* `http://localhost:8888/assistant-service` (grâce à `server.forward-headers-strategy=framework`). Pour assistant-service, la zone affichait `http://localhost:8090 - Generated server url`, ce qui provoque « Failed to fetch » avec *Try it out* :
-
-![écart servers](captures/28_F1_ecart_servers_8090.png)
 
 **Contournement.** Une classe `OpenApiConfig` déclare explicitement les serveurs ; le premier de la liste est celui utilisé par défaut par Swagger. Le même contournement est appliqué aux trois services (avec `/calcul-service` et `/historique-service` pour les deux autres) :
 
@@ -452,20 +449,6 @@ L'opération n° 4, créée par l'agent via MCP, est lisible par l'API REST de h
 Le sujet propose `…connections.calcul.url=http://localhost:8888/calcul-service`. Avec Spring AI 2.0.2, le client MCP envoie ses requêtes au chemin `/mcp` **à la racine** de l'URL : le segment `/calcul-service` est écrasé, la requête devient `POST :8888/mcp`, que la passerelle ne connaît pas → **404**. Au démarrage d'assistant-service, l'initialisation du client MCP échoue et le programme s'arrête :
 
 ![Console : McpTransportException 404 sur /mcp](captures/37_F2_streamable_console_404.png)
-
-Conséquence : assistant-service n'est jamais inscrit dans Eureka, donc la passerelle ne peut pas charger sa définition (`Not Found /assistant-service/v3/api-docs`) :
-
-![Swagger de la passerelle : définition introuvable](captures/36_F2_streamable_swagger_not_found.png)
-
-**Correction :** séparer l'adresse et le chemin, avec la propriété `endpoint` du client MCP (fichier final dans le dépôt) :
-
-```properties
-spring.ai.mcp.client.streamable-http.connections.calcul.url=http://localhost:8888
-spring.ai.mcp.client.streamable-http.connections.calcul.endpoint=/calcul-service/mcp
-spring.ai.mcp.client.streamable-http.connections.historique.url=http://localhost:8888
-spring.ai.mcp.client.streamable-http.connections.historique.endpoint=/historique-service/mcp
-```
-La passerelle retire le préfixe : `POST :8888/calcul-service/mcp` → `POST :808x/mcp`. Cette forme à deux propriétés (`url` + `endpoint`) est ce qui a fonctionné ; elle est conforme à l'idée du sujet (passer par la passerelle), seule l'écriture diffère.
 
 ### 2. Expérience en mode STREAMABLE (deux instances de calcul-service)
 Avec `url` + `endpoint`, assistant-service démarre. En transport `STREAMABLE`, le client MCP ouvre une **session** (`Mcp-Session-Id`) auprès de l'instance qui répond à l'initialisation ; la passerelle répartissant les `POST /mcp` entre 8081 et 8083, l'appel suivant peut atteindre l'autre instance, qui ne connaît pas cette session. Observation : l'agent répond que l'outil a rencontré une erreur technique (côté assistant-service : `MCP session with server terminated`) :
